@@ -4,7 +4,7 @@
   <p>
     <a href="Home">🏠 Home</a> | 
     <a href="GETTING_STARTED">📖 Getting Started</a> | 
-    <a href="examples/README">💡 Examples</a> | 
+    <a href="EXAMPLES">💡 Examples</a> | 
     <a href="README">📚 Full Docs</a>
   </p>
   <p><em>Made with ❤️ for the Laravel community</em></p>

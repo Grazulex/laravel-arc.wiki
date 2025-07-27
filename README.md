@@ -5,7 +5,7 @@
 ## 🚀 Quick Start
 
 - **[Getting Started](GETTING_STARTED.md)** - Installation, configuration, and first DTO
-- **[Examples Collection](examples/README.md)** - Complete working examples and templates
+- **[Examples Collection](EXAMPLES.md)** - Complete working examples and templates
 
 ## 📚 Core Documentation
 
@@ -34,18 +34,18 @@
 
 ### **I want to get started quickly**
 1. [Getting Started](GETTING_STARTED.md) - Basic installation and setup
-2. [Examples Collection](examples/README.md) - Copy-paste examples
+2. [Examples Collection](EXAMPLES.md) - Copy-paste examples
 3. [DTO Usage Guide](DTO_USAGE_GUIDE.md) - How to use DTOs in your app
 
 ### **I want to understand the YAML format**
 1. [YAML Schema Reference](YAML_SCHEMA.md) - Complete schema documentation
 2. [Field Types Reference](FIELD_TYPES.md) - All available field types
-3. [Examples Collection](examples/README.md) - Real-world examples
+3. [Examples Collection](EXAMPLES.md) - Real-world examples
 
 ### **I want to work with relationships**
 1. [Relationships Guide](RELATIONSHIPS.md) - Eloquent relationships
 2. [Nested DTO Guide](NESTED_DTO_GUIDE.md) - Nested DTOs and circular references
-3. [Examples Collection](examples/README.md) - Relationship examples
+3. [Examples Collection](EXAMPLES.md) - Relationship examples
 
 ### **I want advanced features**
 1. [Advanced Usage Guide](ADVANCED_USAGE.md) - Programmatic generation and custom patterns
@@ -68,7 +68,7 @@
 
 ### **Beginner**
 1. [Getting Started](GETTING_STARTED.md) - Install and create your first DTO
-2. [Examples Collection](examples/README.md) - Explore basic examples
+2. [Examples Collection](EXAMPLES.md) - Explore basic examples
 3. [DTO Usage Guide](DTO_USAGE_GUIDE.md) - Learn to use DTOs in controllers
 
 ### **Intermediate**
@@ -91,7 +91,7 @@
 |-------|-------|-------------|
 | **Getting Started** | [GETTING_STARTED.md](GETTING_STARTED.md) | Installation and first DTO |
 | **Basic Usage** | [DTO_USAGE_GUIDE.md](DTO_USAGE_GUIDE.md) | Using DTOs in Laravel apps |
-| **Examples** | [Examples Collection](examples/README.md) | Working examples and templates |
+| **Examples** | [Examples Collection](EXAMPLES.md) | Working examples and templates |
 | **YAML Format** | [YAML_SCHEMA.md](YAML_SCHEMA.md) | Complete YAML schema reference |
 | **Field Types** | [FIELD_TYPES.md](FIELD_TYPES.md) | All supported field types |
 | **Validation** | [VALIDATION_RULES.md](VALIDATION_RULES.md) | Validation rules and patterns |
@@ -105,5 +105,5 @@
 
 <div align="center">
   <p><strong>Ready to get started?</strong></p>
-  <p>Begin with our <a href="GETTING_STARTED.md">Getting Started Guide</a> or explore the <a href="examples/README.md">Examples Collection</a></p>
+  <p>Begin with our <a href="GETTING_STARTED.md">Getting Started Guide</a> or explore the <a href="EXAMPLES.md">Examples Collection</a></p>
 </div>

@@ -610,4 +610,4 @@ fields:
 - [Field Types Reference](FIELD_TYPES.md)
 - [Enum Custom Rules](ENUM_CUSTOM_RULES.md)
 - [Getting Started Guide](GETTING_STARTED.md)
-- [Examples Collection](examples/README.md)
+- [Examples Collection](EXAMPLES.md)

@@ -26,7 +26,7 @@ Laravel Arc is a powerful Laravel package that revolutionizes how you work with 
 ### 🎯 **Getting Started**
 Perfect for newcomers to Laravel Arc
 - **[📖 Getting Started Guide](GETTING_STARTED.md)** - Installation, configuration, and your first DTO
-- **[💡 Examples Collection](examples/README.md)** - Complete working examples and templates
+- **[💡 Examples Collection](EXAMPLES.md)** - Complete working examples and templates
 - **[🎓 DTO Usage Guide](DTO_USAGE_GUIDE.md)** - How to use DTOs in your Laravel application
 
 ### 📚 **Core Documentation**
@@ -64,7 +64,7 @@ For debugging and advanced configuration
 *Start here if you're new to Laravel Arc*
 
 1. **[📖 Getting Started](GETTING_STARTED.md)** - Install and create your first DTO
-2. **[💡 Examples Collection](examples/README.md)** - Explore basic examples
+2. **[💡 Examples Collection](EXAMPLES.md)** - Explore basic examples
 3. **[🎓 DTO Usage Guide](DTO_USAGE_GUIDE.md)** - Learn to use DTOs in controllers
 
 ### 👨‍💻 **Intermediate Path**
@@ -90,7 +90,7 @@ For debugging and advanced configuration
 | 🎯 **Need** | 📖 **Guide** | 💡 **Description** |
 |-------------|--------------|-------------------|
 | **Quick Start** | [Getting Started](GETTING_STARTED.md) | Installation and first DTO |
-| **Examples** | [Examples Collection](examples/README.md) | Working examples and templates |
+| **Examples** | [Examples Collection](EXAMPLES.md) | Working examples and templates |
 | **YAML Syntax** | [YAML Schema](YAML_SCHEMA.md) | Complete YAML schema reference |
 | **Field Types** | [Field Types](FIELD_TYPES.md) | All supported field types |
 | **Validation** | [Validation Rules](VALIDATION_RULES.md) | Validation rules and patterns |
@@ -126,7 +126,7 @@ For debugging and advanced configuration
 - **� Table of Contents**: Browse our [organized table of contents](TABLE_OF_CONTENTS.md) for structured navigation
 - **�📋 Complete Index**: Browse our [complete documentation index](INDEX.md) for quick topic lookup
 - **📋 Main Documentation**: Complete guides and references available in this wiki
-- **💡 Examples**: Extensive [examples collection](examples/README.md) with real-world use cases
+- **💡 Examples**: Extensive [examples collection](EXAMPLES.md) with real-world use cases
 - **🐛 Issues**: Report bugs and request features on the main repository
 - **💬 Discussions**: Join the community discussions for questions and tips
 
@@ -137,7 +137,7 @@ For debugging and advanced configuration
   <p>
     <a href="GETTING_STARTED.md"><strong>📖 Start with the Getting Started Guide</strong></a> 
     or explore our 
-    <a href="examples/README.md"><strong>💡 Examples Collection</strong></a>
+    <a href="EXAMPLES.md"><strong>💡 Examples Collection</strong></a>
   </p>
   <p><em>Transform your Laravel DTOs today with Laravel Arc!</em></p>
 </div>

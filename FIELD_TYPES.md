@@ -501,4 +501,4 @@ fields:
 - [YAML Schema Documentation](YAML_SCHEMA.md)
 - [Relationships Guide](RELATIONSHIPS.md)
 - [Validation Rules](VALIDATION_RULES.md)
-- [Examples](examples/README.md)
+- [Examples](EXAMPLES.md)

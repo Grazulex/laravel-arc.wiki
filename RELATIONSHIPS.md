@@ -585,4 +585,4 @@ relations:
 - [YAML Schema Documentation](YAML_SCHEMA.md)
 - [Field Types Reference](FIELD_TYPES.md)
 - [Nested DTO Guide](NESTED_DTO_GUIDE.md)
-- [Examples](examples/README.md)
+- [Examples](EXAMPLES.md)

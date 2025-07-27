@@ -16,7 +16,7 @@
 - ✅ Added `INDEX.md` for comprehensive topic index
 
 ### 🔗 **Link Corrections**
-- ✅ Fixed all broken links from `../examples/README.md` to `examples/README.md`
+- ✅ Fixed all broken links from `../EXAMPLES.md` to `EXAMPLES.md`
 - ✅ Fixed all broken links from `../docs/` to correct root-level paths
 - ✅ Ensured all internal links work correctly within the wiki structure
 

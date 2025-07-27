@@ -1,10 +1,18 @@
 # 📚 Laravel Arc Wiki
 
-## 🏠 [Home](Home)
+## 🏠 [Home## ## �🔗 Quick Links
+- [📚 Table of Contents](TABLE_OF_CONTENTS)
+- [📋 Complete Index](INDEX)
+- [🎯 Examples Collection](EXAMPLES)
+- [📚 Full Documentation](README)ck Links
+- [📚 Table of Contents](TABLE_OF_CONTENTS)
+- [📋 Complete Index](INDEX)
+- [🎯 Examples Collection](EXAMPLES)
+- [📚 Full Documentation](README)e)
 
 ## 🚀 Getting Started
 - [📖 Getting Started](GETTING_STARTED)
-- [💡 Examples](examples/README)
+- [💡 Examples](EXAMPLES)
 - [🎓 DTO Usage Guide](DTO_USAGE_GUIDE)
 
 ## 📖 Core Documentation
@@ -33,7 +41,7 @@
 ---
 
 ## 🔗 Quick Links
-- [� Table of Contents](TABLE_OF_CONTENTS)
-- [�📋 Complete Index](INDEX)
-- [🎯 Examples Collection](examples/README)
+- [📚 Table of Contents](TABLE_OF_CONTENTS)
+- [📋 Complete Index](INDEX)
+- [🎯 Examples Collection](EXAMPLES)
 - [📚 Full Documentation](README)

@@ -13,7 +13,7 @@
 | Guide | Description | Skill Level |
 |-------|-------------|-------------|
 | [📖 Getting Started](GETTING_STARTED.md) | Installation, configuration, and first DTO | 👶 Beginner |
-| [💡 Examples Collection](examples/README.md) | Complete working examples and templates | 👶 Beginner |
+| [💡 Examples Collection](EXAMPLES.md) | Complete working examples and templates | 👶 Beginner |
 | [🎓 DTO Usage Guide](DTO_USAGE_GUIDE.md) | How to use DTOs in your Laravel application | 👶 Beginner |
 
 ### 📖 **Core Documentation**
@@ -54,7 +54,7 @@
 ### 🔍 **API Development**
 - [🎓 DTO Usage Guide](DTO_USAGE_GUIDE.md) - API request/response handling
 - [✅ Validation Rules](VALIDATION_RULES.md) - API validation patterns
-- [💡 Examples Collection](examples/README.md) - API controller examples
+- [💡 Examples Collection](EXAMPLES.md) - API controller examples
 
 ### 🏗️ **Data Modeling**
 - [🏷️ Field Types Reference](FIELD_TYPES.md) - Available data types
@@ -74,7 +74,7 @@
 ### 🐛 **Troubleshooting**
 - [🚨 DTO Generation Exception Guide](DTO_GENERATION_EXCEPTION_GUIDE.md) - Error resolution
 - [🛠️ CLI Commands](CLI_COMMANDS.md) - Diagnostic commands
-- [💡 Examples Collection](examples/README.md) - Working examples
+- [💡 Examples Collection](EXAMPLES.md) - Working examples
 
 ---
 
@@ -82,7 +82,7 @@
 
 ### 👶 **New to Laravel Arc?**
 1. Start with [📖 Getting Started](GETTING_STARTED.md)
-2. Explore [💡 Examples Collection](examples/README.md)
+2. Explore [💡 Examples Collection](EXAMPLES.md)
 3. Read [🎓 DTO Usage Guide](DTO_USAGE_GUIDE.md)
 
 ### 👨‍💻 **Ready to dive deeper?**
@@ -109,7 +109,7 @@
 
 ### ⚡ **Quick Actions**
 - **Create first DTO** → [📖 Getting Started](GETTING_STARTED.md)
-- **Copy working example** → [💡 Examples Collection](examples/README.md)
+- **Copy working example** → [💡 Examples Collection](EXAMPLES.md)
 - **Add validation** → [✅ Validation Rules](VALIDATION_RULES.md)
 - **Set up relationships** → [💾 Relationships Guide](RELATIONSHIPS.md)
 

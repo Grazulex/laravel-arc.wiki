@@ -26,7 +26,7 @@
    - Creating your first DTO
    - Basic concepts
 
-2. **[💡 Examples Collection](examples/README.md)**
+2. **[💡 Examples Collection](EXAMPLES.md)**
    - Working examples and templates
    - Copy-paste code snippets
    - Best practices
@@ -138,7 +138,7 @@
 
 ### ⚡ **Most Popular**
 - [📖 Getting Started](GETTING_STARTED.md)
-- [💡 Examples](examples/README.md)
+- [💡 Examples](EXAMPLES.md)
 - [🎓 DTO Usage](DTO_USAGE_GUIDE.md)
 - [🏷️ Field Types](FIELD_TYPES.md)
 

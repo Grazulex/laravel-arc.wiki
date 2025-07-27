@@ -1608,4 +1608,4 @@ These features would make Laravel Arc DTOs even more powerful for complex Larave
 - [Field Types Reference](FIELD_TYPES.md)
 - [Validation Rules](VALIDATION_RULES.md)
 - [CLI Commands](CLI_COMMANDS.md)
-- [Examples Collection](examples/README.md)
+- [Examples Collection](EXAMPLES.md)

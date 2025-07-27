@@ -104,7 +104,7 @@ $user->email = 'john@example.com';
 - 🔧 [Field Types Reference](FIELD_TYPES.md) - Explore all available field types
 - 🔗 [Relationships Guide](RELATIONSHIPS.md) - Working with Eloquent relationships
 - 🖥️ [CLI Commands](CLI_COMMANDS.md) - Master the command-line tools
-- 📚 [Examples](examples/README.md) - See real-world examples
+- 📚 [Examples](EXAMPLES.md) - See real-world examples
 - 🚀 [Advanced Usage](ADVANCED_USAGE.md) - Advanced features and techniques
 
 ## Basic Examples
