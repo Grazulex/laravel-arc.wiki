@@ -1,14 +1,12 @@
 # 📚 Laravel Arc Wiki
 
-## 🏠 [Home## ## �🔗 Quick Links
+## 🏠 [Home](Home)
+
+## � Quick Links
 - [📚 Table of Contents](TABLE_OF_CONTENTS)
 - [📋 Complete Index](INDEX)
 - [🎯 Examples Collection](EXAMPLES)
-- [📚 Full Documentation](README)ck Links
-- [📚 Table of Contents](TABLE_OF_CONTENTS)
-- [📋 Complete Index](INDEX)
-- [🎯 Examples Collection](EXAMPLES)
-- [📚 Full Documentation](README)e)
+- [📚 Full Documentation](README)
 
 ## 🚀 Getting Started
 - [📖 Getting Started](GETTING_STARTED)
