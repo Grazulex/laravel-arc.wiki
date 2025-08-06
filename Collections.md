@@ -535,9 +535,9 @@ class UserReportService
 Now that you understand collections:
 
 - **[Nested DTOs](Nested-DTOs.md)** - Complex hierarchical data structures
-- **[Configuration](Configuration.md)** - Advanced package configuration
+- **[Configuration](Configuration.md)** - Advanced package configuration  
 - **[Example API Integration](Example-API-Integration.md)** - Real-world API usage
-- **[Example Database Integration](Example-Database-Integration.md)** - Working with Eloquent
+- **[Complete Examples](Complete-Examples.md)** - Working with Eloquent and more
 
 ---
 

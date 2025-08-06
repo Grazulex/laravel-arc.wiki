@@ -683,9 +683,9 @@ trait_config:
 Now that you understand behavioral traits:
 
 - **[Generated DTO Structure](Generated-DTO-Structure.md)** - See how traits affect generated code
-- **[Collections](Collections.md)** - Working with arrays of DTOs
+- **[Collections](Collections.md)** - Working with arrays of DTOs  
 - **[Nested DTOs](Nested-DTOs.md)** - Complex data structures
-- **[Example Database Integration](Example-Database-Integration.md)** - Real-world usage
+- **[Complete Examples](Complete-Examples.md)** - Real-world usage examples
 
 ---
 
