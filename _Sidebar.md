@@ -1,45 +1,39 @@
-# 📚 Laravel Arc Wiki
+# 🚀 Laravel Arc Wiki
 
 ## 🏠 [Home](Home)
 
-## � Quick Links
-- [📚 Table of Contents](TABLE_OF_CONTENTS)
-- [📋 Complete Index](INDEX)
-- [🎯 Examples Collection](EXAMPLES)
-- [📚 Full Documentation](README)
-
 ## 🚀 Getting Started
-- [📖 Getting Started](GETTING_STARTED)
-- [💡 Examples](EXAMPLES)
-- [🎓 DTO Usage Guide](DTO_USAGE_GUIDE)
+- [📦 Installation & Setup](Installation-Setup)
+- [🎯 Your First DTO](Your-First-DTO)
+- [📖 Complete Examples](Complete-Examples)
 
-## 📖 Core Documentation
-- [📝 YAML Schema](YAML_SCHEMA)
-- [🏷️ Field Types](FIELD_TYPES)
-- [🎭 Traits Guide](TRAITS_GUIDE)
-- [✅ Validation Rules](VALIDATION_RULES)
+## 📚 Core Concepts
+- [📝 Understanding YAML Structure](Understanding-YAML-Structure)
+- [🏷️ Field Types](Field-Types)
+- [🔄 Field Transformers](Field-Transformers)
+- [🎭 Behavioral Traits](Behavioral-Traits)
 
-## 🔧 Advanced Features
-- [⚡ Advanced Usage](ADVANCED_USAGE)
-- [🔗 Nested DTOs](NESTED_DTO_GUIDE)
-- [💾 Relationships](RELATIONSHIPS)
-- [🛠️ CLI Commands](CLI_COMMANDS)
+## 🏗️ Advanced Features
+- [🔗 Nested DTOs](Nested-DTOs)
+- [📊 Collections](Collections)
+- [📋 Generated DTO Structure](Generated-DTO-Structure)
 
-## 🎨 Specialized
-- [🔢 Enum Rules](ENUM_CUSTOM_RULES)
-- [📦 Collections](COLLECTION_MANAGEMENT)
-- [📊 Export Formats](EXPORT_FORMATS)
-- [🔄 Transformers](FIELD_TRANSFORMERS)
-- [🏗️ Modular Export](MODULAR_EXPORT_ARCHITECTURE)
+## ⚙️ Configuration & CLI
+- [⚙️ Configuration](Configuration)
+- [⚡ Artisan Commands](Artisan-Commands)
 
-## 🛠️ Technical
-- [🧭 Path Resolver](DTO_PATH_RESOLVER_GUIDE)
-- [🚨 Exception Guide](DTO_GENERATION_EXCEPTION_GUIDE)
+## 🌐 Real-World Examples
+- [🌐 API Integration Example](Example-API-Integration)
+- [📖 Complete Examples](Complete-Examples)
 
 ---
 
+## 🎯 Key Concepts
+**YAML → DTO → Type-Safe Code**
+
+Laravel Arc transforms your YAML definitions into powerful PHP DTOs with automatic validation, field transformers, and behavioral traits.
+
 ## 🔗 Quick Links
-- [📚 Table of Contents](TABLE_OF_CONTENTS)
-- [📋 Complete Index](INDEX)
-- [🎯 Examples Collection](EXAMPLES)
-- [📚 Full Documentation](README)
+- [🚀 Get Started](Your-First-DTO) - Create your first DTO in 5 minutes
+- [📖 All Examples](Complete-Examples) - Copy-paste ready examples
+- [⚡ Commands](Artisan-Commands) - CLI reference

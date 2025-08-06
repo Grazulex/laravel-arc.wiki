@@ -1,143 +1,123 @@
-# 🏠 Laravel Arc Wiki
+# 🚀 Laravel Arc
 
-<div align="center">
-  <h2>🚀 Powerful Laravel DTOs with Automatic Validation</h2>
-  <p><strong>Welcome to the comprehensive documentation for Laravel Arc</strong></p>
-  <p>A modern Laravel package for managing Data Transfer Objects (DTOs) with automatic validation, trait-based system, and direct property access.</p>
-</div>
+**A modern YAML-driven DTO generator for Laravel applications**
 
----
+Laravel Arc transforms your data structures into type-safe, validated PHP DTOs through simple YAML definitions. Define your data schemas in readable YAML files and let Laravel Arc generate powerful, feature-rich Data Transfer Objects with automatic validation, field transformers, and collection handling.
 
-## 🌟 What is Laravel Arc?
+## 🌟 Why Laravel Arc?
 
-Laravel Arc is a powerful Laravel package that revolutionizes how you work with Data Transfer Objects (DTOs). It provides:
+- **📄 YAML-First**: Define DTOs in simple, readable YAML files
+- **🔒 Type-Safe**: Generate PHP 8.3+ classes with strict typing
+- **✅ Auto-Validation**: Built-in Laravel validation from YAML definitions
+- **🔄 Field Transformers**: Automatic data transformation (trim, slugify, normalize)
+- **📊 Export Formats**: Convert to JSON, XML, CSV, YAML, and more
+- **🎯 Behavioral Traits**: Timestamps, UUIDs, soft deletes, and tagging
+- **📦 Collection Support**: Fluent handling of DTO collections
 
-- **🏗️ YAML-based DTO definitions** - Define your DTOs in clean, readable YAML files
-- **✅ Automatic validation** - Built-in validation based on your field definitions
-- **🎯 Direct property access** - Access DTO properties directly without getters/setters
-- **🔧 Modern trait system** - Behavioral and functional traits for enhanced functionality
-- **⚡ CLI generation tools** - Powerful command-line tools for DTO management
-- **🔄 Eloquent integration** - Seamless integration with Laravel's Eloquent ORM
+## ⚡ Quick Start
 
----
+### 1. Install the Package
+```bash
+composer require grazulex/laravel-arc
+```
 
-## 🚀 Quick Navigation
+### 2. Create Your First YAML Definition
+```yaml
+# resources/arc/user.yaml
+header:
+  class: UserDto
+  namespace: App\DTOs
 
-### 🎯 **Getting Started**
-Perfect for newcomers to Laravel Arc
-- **[📖 Getting Started Guide](GETTING_STARTED.md)** - Installation, configuration, and your first DTO
-- **[💡 Examples Collection](EXAMPLES.md)** - Complete working examples and templates
-- **[🎓 DTO Usage Guide](DTO_USAGE_GUIDE.md)** - How to use DTOs in your Laravel application
+fields:
+  name:
+    type: string
+    required: true
+    max_length: 255
+    
+  email:
+    type: email
+    required: true
+    unique: true
+    
+  age:
+    type: integer
+    min: 18
+    max: 120
+```
 
-### 📚 **Core Documentation**
-Essential guides for mastering Laravel Arc
-- **[📝 YAML Schema Reference](YAML_SCHEMA.md)** - Complete YAML schema documentation
-- **[🏷️ Field Types Reference](FIELD_TYPES.md)** - All supported field types and their usage
-- **[🎭 Traits Guide](TRAITS_GUIDE.md)** - Complete guide to ValidatesData, ConvertsData, and DtoUtilities traits
-- **[✅ Validation Rules](VALIDATION_RULES.md)** - Comprehensive validation documentation
+### 3. Generate Your DTO
+```bash
+php artisan dto:generate user.yaml
+```
 
-### 🔧 **Advanced Features**
-For power users and complex scenarios
-- **[⚡ Advanced Usage Guide](ADVANCED_USAGE.md)** - Programmatic generation, custom headers, and advanced patterns
-- **[🔗 Nested DTO Guide](NESTED_DTO_GUIDE.md)** - Working with nested DTOs and circular references
-- **[💾 Relationships Guide](RELATIONSHIPS.md)** - Eloquent relationships in DTOs
-- **[🛠️ CLI Commands](CLI_COMMANDS.md)** - Complete command-line interface reference
+### 4. Use Your Generated DTO
+```php
+use App\DTOs\UserDto;
 
-### 🎨 **Specialized Guides**
-Domain-specific documentation
-- **[🔢 Enum Custom Rules](ENUM_CUSTOM_RULES.md)** - Working with enums in DTOs
-- **[📦 Collection Management](COLLECTION_MANAGEMENT.md)** - Managing collections of DTOs
-- **[📊 Export Formats](EXPORT_FORMATS.md)** - Data export capabilities
-- **[🔄 Field Transformers](FIELD_TRANSFORMERS.md)** - Data transformation options
-- **[🏗️ Modular Export Architecture](MODULAR_EXPORT_ARCHITECTURE.md)** - Advanced export patterns
+// Create from array
+$user = UserDto::from([
+    'name' => 'John Doe',
+    'email' => 'john@example.com',
+    'age' => 30
+]);
 
-### 🛠️ **Technical References**
-For debugging and advanced configuration
-- **[🧭 DTO Path Resolver Guide](DTO_PATH_RESOLVER_GUIDE.md)** - Path and namespace resolution
-- **[🚨 DTO Generation Exception Guide](DTO_GENERATION_EXCEPTION_GUIDE.md)** - Error handling and debugging
+// Access properties directly
+echo $user->name; // "John Doe"
+echo $user->email; // "john@example.com"
 
----
+// Export to different formats
+$json = $user->toJson();
+$array = $user->toArray();
+```
 
-## 🎓 Learning Paths
+## 🗺️ Documentation Guide
 
-### 👶 **Beginner Path**
-*Start here if you're new to Laravel Arc*
+### **🚀 Getting Started**
+- **[Installation & Setup](Installation-Setup.md)** - Complete installation and configuration
+- **[Your First DTO](Your-First-DTO.md)** - Create your first DTO in 5 minutes
+- **[Understanding YAML Structure](Understanding-YAML-Structure.md)** - Learn the YAML schema basics
 
-1. **[📖 Getting Started](GETTING_STARTED.md)** - Install and create your first DTO
-2. **[💡 Examples Collection](EXAMPLES.md)** - Explore basic examples
-3. **[🎓 DTO Usage Guide](DTO_USAGE_GUIDE.md)** - Learn to use DTOs in controllers
+### **📚 Core Concepts**
+- **[Field Types](Field-Types.md)** - All 65+ supported field types
+- **[Field Transformers](Field-Transformers.md)** - Data transformation capabilities
+- **[Behavioral Traits](Behavioral-Traits.md)** - Timestamps, UUIDs, soft deletes
+- **[Generated DTO Structure](Generated-DTO-Structure.md)** - Understanding generated code
 
-### 👨‍💻 **Intermediate Path**
-*Ready to dive deeper?*
+### **🔧 Advanced Features**
+- **[Nested DTOs](Nested-DTOs.md)** - Working with complex data structures
+- **[Collections](Collections.md)** - Managing arrays of DTOs
 
-1. **[🏷️ Field Types Reference](FIELD_TYPES.md)** - Master all field types
-2. **[✅ Validation Rules](VALIDATION_RULES.md)** - Add robust validation
-3. **[💾 Relationships Guide](RELATIONSHIPS.md)** - Work with Eloquent relationships
-4. **[🎭 Traits Guide](TRAITS_GUIDE.md)** - Use built-in trait methods
+### **⚙️ CLI & Configuration**
+- **[Artisan Commands](Artisan-Commands.md)** - Complete command reference
+- **[Configuration](Configuration.md)** - Package configuration options
 
-### 🚀 **Advanced Path**
-*Become a Laravel Arc expert*
+### **📖 Practical Examples**
+- **[API Integration Example](Example-API-Integration.md)** - Real-world API usage
+- **[Complete Examples](Complete-Examples.md)** - All examples in one place
 
-1. **[⚡ Advanced Usage Guide](ADVANCED_USAGE.md)** - Programmatic generation
-2. **[🔗 Nested DTO Guide](NESTED_DTO_GUIDE.md)** - Complex nested structures
-3. **[🛠️ CLI Commands](CLI_COMMANDS.md)** - Master command-line tools
-4. **[🚨 DTO Generation Exception Guide](DTO_GENERATION_EXCEPTION_GUIDE.md)** - Handle errors gracefully
+## 🎯 Key Concepts
 
----
+**YAML → DTO Generation Flow:**
+```
+YAML Definition → Laravel Arc → Generated DTO Class
+     ↓                ↓              ↓
+  Schema Rules   →  Validation   →  Type-Safe Code
+```
 
-## 🔍 Quick Reference
+Laravel Arc takes your YAML definitions and generates modern PHP classes that include:
+- **Readonly properties** for immutability
+- **Automatic validation** based on field rules
+- **Type enforcement** with PHP 8.3+ features
+- **Collection methods** for array handling
+- **Export capabilities** to multiple formats
 
-| 🎯 **Need** | 📖 **Guide** | 💡 **Description** |
-|-------------|--------------|-------------------|
-| **Quick Start** | [Getting Started](GETTING_STARTED.md) | Installation and first DTO |
-| **Examples** | [Examples Collection](EXAMPLES.md) | Working examples and templates |
-| **YAML Syntax** | [YAML Schema](YAML_SCHEMA.md) | Complete YAML schema reference |
-| **Field Types** | [Field Types](FIELD_TYPES.md) | All supported field types |
-| **Validation** | [Validation Rules](VALIDATION_RULES.md) | Validation rules and patterns |
-| **Relationships** | [Relationships](RELATIONSHIPS.md) | Eloquent relationships |
-| **Traits** | [Traits Guide](TRAITS_GUIDE.md) | Built-in trait methods |
-| **Advanced** | [Advanced Usage](ADVANCED_USAGE.md) | Advanced patterns and techniques |
-| **CLI Tools** | [CLI Commands](CLI_COMMANDS.md) | Command-line interface |
-| **Troubleshooting** | [Exception Guide](DTO_GENERATION_EXCEPTION_GUIDE.md) | Error handling |
+## 🏁 What's Next?
 
----
-
-## 💡 Popular Use Cases
-
-### 🔥 **Most Common**
-- **API Request/Response handling** → [DTO Usage Guide](DTO_USAGE_GUIDE.md)
-- **Form validation and processing** → [Validation Rules](VALIDATION_RULES.md)
-- **Data transformation and export** → [Field Transformers](FIELD_TRANSFORMERS.md)
-
-### 🎯 **Business Logic**
-- **Complex nested data structures** → [Nested DTO Guide](NESTED_DTO_GUIDE.md)
-- **Eloquent model integration** → [Relationships Guide](RELATIONSHIPS.md)
-- **Collection management** → [Collection Management](COLLECTION_MANAGEMENT.md)
-
-### ⚡ **Advanced Integration**
-- **Programmatic DTO generation** → [Advanced Usage](ADVANCED_USAGE.md)
-- **Custom export formats** → [Export Formats](EXPORT_FORMATS.md)
-- **Large-scale DTO architecture** → [Modular Export Architecture](MODULAR_EXPORT_ARCHITECTURE.md)
-
----
-
-## 🤝 Community & Support
-
-- **� Table of Contents**: Browse our [organized table of contents](TABLE_OF_CONTENTS.md) for structured navigation
-- **�📋 Complete Index**: Browse our [complete documentation index](INDEX.md) for quick topic lookup
-- **📋 Main Documentation**: Complete guides and references available in this wiki
-- **💡 Examples**: Extensive [examples collection](EXAMPLES.md) with real-world use cases
-- **🐛 Issues**: Report bugs and request features on the main repository
-- **💬 Discussions**: Join the community discussions for questions and tips
+1. **New to Laravel Arc?** Start with [Installation & Setup](Installation-Setup.md)
+2. **Want to dive in?** Try [Your First DTO](Your-First-DTO.md)
+3. **Need examples?** Check [API Integration Example](Example-API-Integration.md)
+4. **Advanced user?** Explore [Field Transformers](Field-Transformers.md)
 
 ---
 
-<div align="center">
-  <h3>🚀 Ready to get started?</h3>
-  <p>
-    <a href="GETTING_STARTED.md"><strong>📖 Start with the Getting Started Guide</strong></a> 
-    or explore our 
-    <a href="EXAMPLES.md"><strong>💡 Examples Collection</strong></a>
-  </p>
-  <p><em>Transform your Laravel DTOs today with Laravel Arc!</em></p>
-</div>
+*Laravel Arc - From YAML to Type-Safe DTOs in seconds* 🚀
