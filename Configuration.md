@@ -45,8 +45,21 @@ return [
     |
     */
     'output_path' => base_path('app/DTO'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | TypeScript Output Path
+    |--------------------------------------------------------------------------
+    |
+    | The directory where `php artisan dto:generate-ts` writes the TypeScript
+    | types generated from your YAML definitions (one .ts file per DTO).
+    |
+    */
+    'typescript_path' => resource_path('js/types'),
 ];
 ```
+
+> If your published `config/dto.php` predates `typescript_path`, the package default (`resource_path('js/types')`) is used. Add the key to your config file to change it, or pass `--path=` to the command.
 
 ### Common Configuration Examples
 

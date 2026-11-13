@@ -8,6 +8,7 @@ Laravel Arc includes these core commands:
 
 ```bash
 php artisan dto:generate           # Generate DTO from YAML definition
+php artisan dto:generate-ts        # Generate TypeScript types from YAML definitions
 php artisan dto:definition-list    # List all YAML definitions
 php artisan dto:definition-init    # Initialize/create new YAML definition
 ```
@@ -29,6 +30,7 @@ php artisan dto:generate [filename] [options]
 - `--output=` - Manually specify output path for generated DTO
 - `--dry-run` - Output the result to console instead of saving
 - `--all` - Generate all YAML files in the base path
+- `--check` - Compare the rendered DTO with the existing file and exit with a non-zero code on any difference (nothing is written)
 
 **Examples:**
 ```bash
@@ -46,6 +48,9 @@ php artisan dto:generate user.yaml --dry-run
 
 # Custom output directory
 php artisan dto:generate user.yaml --output=app/DataObjects
+
+# Verify generated DTOs are in sync with their YAML (CI)
+php artisan dto:generate --all --check
 ```
 
 **Basic Usage:**
@@ -76,6 +81,132 @@ php artisan dto:generate user.yaml
 📁 Generated: App\DTOs\UserDto
 📄 File: app/DTOs/UserDto.php
 ```
+
+### `dto:generate-ts`
+
+Generate TypeScript types from YAML definitions, so your frontend shares the same data contracts as your DTOs. One `.ts` file is written per DTO, named after the DTO class (e.g. `UserDTO.ts`).
+
+**Signature:**
+```bash
+php artisan dto:generate-ts [filename] [options]
+```
+
+**Options:**
+- `filename` - The YAML filename to export (relative to the definitions path)
+- `--all` - Export every YAML definition in the definitions path
+- `--path=` - Directory where the `.ts` files are written (defaults to `config('dto.typescript_path')`, i.e. `resources/js/types`)
+- `--type` - Emit `export type X = { ... }` aliases instead of interfaces
+- `--force` - Overwrite existing TypeScript files
+- `--dry-run` - Output the result to console instead of saving
+- `--check` - Compare the rendered types with the existing files and exit with a non-zero code on any difference (nothing is written)
+
+**Examples:**
+```bash
+# Export a single definition
+php artisan dto:generate-ts user.yaml
+
+# Export everything, overwriting previous files
+php artisan dto:generate-ts --all --force
+
+# Write to a custom directory
+php artisan dto:generate-ts --all --path=resources/ts/dtos
+
+# Verify the TypeScript files are in sync with their YAML (CI)
+php artisan dto:generate-ts --all --check
+```
+
+**Example:**
+```yaml
+# order.yaml
+header:
+  dto: OrderDTO
+  traits: [HasTimestamps]
+
+fields:
+  id:
+    type: uuid
+  total:
+    type: decimal
+  quantity:
+    type: integer
+  note:
+    type: string
+    required: false
+  status:
+    type: enum
+    values: [pending, paid]
+  customer:
+    type: dto
+    dto: CustomerDTO
+  lines:
+    type: array
+    items:
+      type: dto
+      dto: OrderLineDTO
+```
+
+```ts
+// resources/js/types/OrderDTO.ts
+import type { CustomerDTO } from './CustomerDTO';
+import type { OrderLineDTO } from './OrderLineDTO';
+
+export interface OrderDTO {
+  id: string;
+  total: string;
+  quantity: number;
+  note: string | null;
+  status: 'pending' | 'paid';
+  customer: CustomerDTO;
+  lines: OrderLineDTO[];
+  created_at: string | null;
+  updated_at: string | null;
+}
+```
+
+**Type mapping:**
+
+The generated types describe the JSON output of the DTO (`toArray()` / `toJson()`): every field is always present, and fields that are `nullable: true` or `required: false` accept `null`.
+
+| YAML type | TypeScript |
+|-----------|------------|
+| `string`, `text`, `uuid`, `id`, `email`, `url`, `slug`, geometric types... | `string` |
+| `decimal`, `money` | `string` (decimals are kept as strings for precision) |
+| `date`, `datetime`, `time`, `timestamp` | `string` (ISO date strings) |
+| `integer`, `bigint`, `float`, `double`... | `number` |
+| `boolean` | `boolean` |
+| `enum` with `values` | union of literals, e.g. `'draft' \| 'published'` |
+| `enum` with a backed enum `class` | union of the case values (or `string` if the class cannot be loaded) |
+| `dto` | the nested DTO type, imported from `./<DtoName>` |
+| `array` with `items` | `<item type>[]` |
+| `array` without `items` | `unknown[]` |
+| `json`, `object` | `Record<string, unknown>` |
+| anything else | `unknown` |
+
+Fields added by behavioral traits (`HasTimestamps`, `HasSoftDeletes`, ...) are included. Nested DTO imports assume every DTO is exported to the same directory, so use `--all` to keep them resolvable.
+
+**Programmatic usage:**
+
+The `typescript` exporter is also registered in the exporter manager. It infers a declaration from exported data rather than from a YAML definition:
+
+```php
+use Grazulex\LaravelArc\Support\Export\ExporterFactory;
+
+$exporter = ExporterFactory::getInstance()->getExporter('typescript');
+
+echo $exporter->export($user->toArray(), ['name' => 'UserDTO']);
+// export interface UserDTO { ... }
+
+// Collections: types are merged across items, keys missing from some items become optional,
+// and a "UserDTOCollection" type matching the JSON collection shape ({ data: UserDTO[] }) is added
+echo ExporterFactory::getInstance()
+    ->getCollectionExporter('typescript')
+    ->exportCollection(
+        array_map(fn (UserDTO $user) => $user->toArray(), $users),
+        ['name' => 'UserDTO', 'wrap_in_data' => true]
+    );
+```
+
+Options: `name` (type name, default `Dto`), `style` (`interface` or `type`), `export` (prefix with `export`, default `true`), and `wrap_in_data` for collections (default `true`). Because types are inferred from values, prefer `dto:generate-ts` when a YAML definition is available.
 
 ### `dto:definition-list`
 
@@ -230,6 +361,30 @@ php artisan dto:generate user.yaml --dry-run
 [Generated code preview...]
 ```
 
+### `--check` Option
+
+Detect drift between a YAML definition and its generated DTO, typically in CI.
+The DTO is rendered in memory and compared with the existing file; nothing is written.
+
+```bash
+# Check a single DTO
+php artisan dto:generate user.yaml --check
+
+# Check every definition in the definitions directory
+php artisan dto:generate --all --check
+```
+
+- Exits with `0` when every file matches its rendering.
+- Exits with a non-zero code when a file differs, is missing, or its definition cannot be rendered.
+- Line ending differences (`\r\n` vs `\n`) are ignored.
+- Takes precedence over `--dry-run` and `--force`; `--output=` can point to the file to compare.
+
+Example CI step:
+```yaml
+- name: Check generated DTOs are up to date
+  run: php artisan dto:generate --all --check
+```
+
 ### `--all` Option
 
 Generate all DTOs in the definitions directory:
@@ -301,6 +456,7 @@ php artisan list | grep dto
 
 # Get help for specific commands
 php artisan dto:generate --help
+php artisan dto:generate-ts --help
 php artisan dto:definition-list --help
 php artisan dto:definition-init --help
 ```
