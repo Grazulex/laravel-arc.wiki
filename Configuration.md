@@ -56,10 +56,24 @@ return [
     |
     */
     'typescript_path' => resource_path('js/types'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | OpenAPI Output Path
+    |--------------------------------------------------------------------------
+    |
+    | The file where `php artisan dto:generate-openapi` writes the OpenAPI
+    | document holding the schemas generated from your YAML definitions.
+    | Use a .yaml extension to get a YAML document instead of JSON.
+    |
+    */
+    'openapi_path' => base_path('openapi/dto-schemas.json'),
 ];
 ```
 
 > If your published `config/dto.php` predates `typescript_path`, the package default (`resource_path('js/types')`) is used. Add the key to your config file to change it, or pass `--path=` to the command.
+
+> The same applies to `openapi_path`: the package default (`base_path('openapi/dto-schemas.json')`) is used when the key is missing, and `--output=` overrides it. See [OpenAPI Export](OpenAPI-Export).
 
 ### Common Configuration Examples
 

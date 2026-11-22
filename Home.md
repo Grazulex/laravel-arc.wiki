@@ -12,6 +12,7 @@ Laravel Arc transforms your data structures into type-safe, validated PHP DTOs t
 - **🔄 Field Transformers**: Automatic data transformation (trim, slugify, normalize)
 - **📊 Export Formats**: Convert to JSON, XML, CSV, YAML, and more
 - **🟦 TypeScript Types**: Share DTO contracts with your frontend via `dto:generate-ts`
+- **📘 OpenAPI Schemas**: Document your API's DTOs as `components/schemas` via `dto:generate-openapi`
 - **🎯 Behavioral Traits**: Timestamps, UUIDs, soft deletes, and tagging
 - **📦 Collection Support**: Fluent handling of DTO collections
 

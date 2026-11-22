@@ -17,6 +17,7 @@
 - [🔗 Nested DTOs](Nested-DTOs)
 - [📊 Collections](Collections)
 - [📋 Generated DTO Structure](Generated-DTO-Structure)
+- [📘 OpenAPI Export](OpenAPI-Export)
 
 ## ⚙️ Configuration & CLI
 - [⚙️ Configuration](Configuration)

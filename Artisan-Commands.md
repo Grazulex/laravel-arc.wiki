@@ -9,6 +9,7 @@ Laravel Arc includes these core commands:
 ```bash
 php artisan dto:generate           # Generate DTO from YAML definition
 php artisan dto:generate-ts        # Generate TypeScript types from YAML definitions
+php artisan dto:generate-openapi   # Generate OpenAPI schemas from YAML definitions
 php artisan dto:definition-list    # List all YAML definitions
 php artisan dto:definition-init    # Initialize/create new YAML definition
 ```
@@ -207,6 +208,40 @@ echo ExporterFactory::getInstance()
 ```
 
 Options: `name` (type name, default `Dto`), `style` (`interface` or `type`), `export` (prefix with `export`, default `true`), and `wrap_in_data` for collections (default `true`). Because types are inferred from values, prefer `dto:generate-ts` when a YAML definition is available.
+
+### `dto:generate-openapi`
+
+Generate OpenAPI schemas (`components/schemas`) from YAML definitions, to document your API's DTOs without describing them by hand. All exported DTOs are written to a single JSON or YAML document.
+
+**Signature:**
+```bash
+php artisan dto:generate-openapi [filenames...] [options]
+```
+
+**Options:**
+- `filenames` - YAML filenames to export (relative to the definitions path); every definition when omitted
+- `--output=` - File written (defaults to `config('dto.openapi_path')`, i.e. `openapi/dto-schemas.json`)
+- `--format=` - `json` or `yaml` (guessed from the `--output` extension, `json` by default)
+- `--openapi=3.1` - OpenAPI version of the document: `3.0` or `3.1`
+- `--title=` / `--api-version=` - `info.title` and `info.version` of the document
+- `--components-only` - Only write the `components` object, to merge it into an existing document
+- `--force` - Overwrite an existing file
+- `--dry-run` - Output the result to console instead of saving
+- `--check` - Compare the rendered document with the existing file and exit with a non-zero code on any difference (nothing is written)
+
+**Examples:**
+```bash
+# Export every definition
+php artisan dto:generate-openapi
+
+# YAML output, OpenAPI 3.0
+php artisan dto:generate-openapi --output=docs/openapi.yaml --openapi=3.0
+
+# Verify the OpenAPI file is in sync with the YAML definitions (CI)
+php artisan dto:generate-openapi --check
+```
+
+Types, nullability, enums, nested DTOs and relations (as `$ref`), formats and the `min` / `max` / `between` / `size` / `regex` / `in` rules are all mapped. See [OpenAPI Export](OpenAPI-Export) for the full mapping and the programmatic API.
 
 ### `dto:definition-list`
 
@@ -457,6 +492,7 @@ php artisan list | grep dto
 # Get help for specific commands
 php artisan dto:generate --help
 php artisan dto:generate-ts --help
+php artisan dto:generate-openapi --help
 php artisan dto:definition-list --help
 php artisan dto:definition-init --help
 ```
