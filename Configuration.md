@@ -281,6 +281,9 @@ Ensure your configured paths exist:
 # Check if definitions path exists
 php artisan dto:definition-list
 
+# Check that every definition is valid
+php artisan dto:definition-validate --all
+
 # Test generation to verify output path
 php artisan dto:generate --dry-run
 ```

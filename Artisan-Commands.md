@@ -10,8 +10,9 @@ Laravel Arc includes these core commands:
 php artisan dto:generate           # Generate DTO from YAML definition
 php artisan dto:generate-ts        # Generate TypeScript types from YAML definitions
 php artisan dto:generate-openapi   # Generate OpenAPI schemas from YAML definitions
-php artisan dto:definition-list    # List all YAML definitions
-php artisan dto:definition-init    # Initialize/create new YAML definition
+php artisan dto:definition-list      # List all YAML definitions
+php artisan dto:definition-validate  # Validate YAML definitions without generating anything
+php artisan dto:definition-init      # Initialize/create new YAML definition
 ```
 
 ## Command Reference
@@ -287,6 +288,114 @@ Found YAML definitions:
 Total: 4 DTO definitions found
 ```
 
+### `dto:definition-validate`
+
+Validate YAML definitions without generating anything. Mistakes such as an unknown field type, a relation to a missing model or an incorrect validation rule are reported with readable messages instead of surfacing at generation time. No file is written.
+
+**Signature:**
+```bash
+php artisan dto:definition-validate [filenames...] [options]
+```
+
+**Options:**
+- `filenames` - YAML filenames to validate (relative to the definitions path); the `.yaml` extension may be omitted
+- `--all` - Validate every YAML definition (`.yaml` and `.yml`) in the definitions path
+- `--path=` - Directory containing DTO YAML definitions (overrides config)
+- `--json` - Output results as JSON
+
+A filename or `--all` is required.
+
+**Examples:**
+```bash
+# Validate a single definition
+php artisan dto:definition-validate user.yaml
+
+# Validate several definitions
+php artisan dto:definition-validate user.yaml order.yaml
+
+# Validate everything (CI)
+php artisan dto:definition-validate --all
+
+# Validate another directory
+php artisan dto:definition-validate --all --path=resources/custom-dtos
+
+# JSON report for scripting
+php artisan dto:definition-validate --all --json
+```
+
+**Example Output:**
+```bash
+php artisan dto:definition-validate --all
+
+🔍 Validating DTO definitions in: /path/to/database/dto_definitions
+
+❌ order.yaml (OrderDTO)
+   • Field 'total': unknown type 'decimall'. Did you mean 'decimal'?
+   • Field 'reference': unknown validation rule 'requird'. Did you mean 'required'?
+   • Relation 'customer': model 'App\Models\Custmer' does not exist.
+✅ user.yaml (UserDTO)
+   ⚠️  Header model 'App\Models\User' does not exist.
+
+❌ 1 of 2 definition(s) invalid: 3 error(s), 1 warning(s).
+```
+
+**What is checked:**
+
+| Area | Errors reported |
+|------|-----------------|
+| YAML | Invalid syntax, multiple documents in one file, a file that is not a mapping |
+| Header | Missing `header` section or `header.dto`, invalid DTO class name, invalid namespace, unknown behavioral trait |
+| Fields | `fields` written as a list, invalid property name, unknown type (with a "did you mean" hint), unknown `items.type` for arrays, non-boolean `required` / `nullable` / `unique` / `index`, non-integer `length` / `precision` / `scale` |
+| Enums | An enum `class` / `enum_class` that does not exist |
+| Nested DTOs | A `type: dto` field without `dto`, or whose DTO has neither a YAML definition in the directory nor an existing class |
+| Validation rules | `rules` / `validation` that is not a list, unknown rule name, missing or non-numeric parameters (`min:`, `max:abc`, `between:1`...), invalid regular expression, missing rule class |
+| Relations | Unknown type, missing target, `model` / `target` class that does not exist, `dto` / `class` without a YAML definition or existing class |
+| Generation | When the checks above pass, the DTO is rendered in memory with the generator and any failure is reported |
+
+Details worth knowing:
+
+- **Field types** are the types handled by Arc and by ModelSchema, including its aliases (`string`, `integer`, `decimal`, `enum`, `dto`, `email`, `point`, `money`, `bigInteger`...). Names are compared case-insensitively and ignoring underscores.
+- **Validation rules** are checked against the rules known by the Laravel validator of your application: the built-in rules, the Arc rules (`in_enum`, `enum_exists`) and any rule registered with `Validator::extend()`. A rule written as a class name must be an existing class.
+- **Relation types** are `hasOne`, `hasMany`, `belongsTo`, `belongsToMany`, `morphTo`, `morphOne`, `morphMany` and `morphToMany` (`has_one` style is accepted). A model given without namespace is looked up in `App\Models`.
+- **Warnings** do not fail the command: a `header.model` class that does not exist, a definition without fields, an enum without `values` nor `class`.
+
+**Exit code:** `0` when every validated definition is valid, non-zero when at least one definition has an error (or when the directory or a file cannot be found).
+
+**JSON output:**
+```json
+{
+    "valid": false,
+    "files": [
+        {
+            "file": "order.yaml",
+            "dto": "OrderDTO",
+            "valid": false,
+            "errors": [
+                "Field 'total': unknown type 'decimall'. Did you mean 'decimal'?"
+            ],
+            "warnings": []
+        }
+    ]
+}
+```
+
+**Programmatic usage:**
+```php
+use Grazulex\LaravelArc\Support\Validation\DtoDefinitionValidator;
+
+$files = glob(config('dto.definitions_path').'/*.yaml');
+
+$validator = new DtoDefinitionValidator();
+$result = $validator->validateFile(
+    $files[0],
+    DtoDefinitionValidator::declaredDtoNames($files) // lets nested DTOs and relations resolve
+);
+
+$result['dto'];      // "UserDTO" (or null when it cannot be read)
+$result['errors'];   // list of error messages, empty when the definition is valid
+$result['warnings']; // list of non-blocking messages
+```
+
 ### `dto:definition-init`
 
 Initialize or create new YAML definition files from existing models or tables.
@@ -340,10 +449,13 @@ php artisan dto:definition-init UserDto --model=App\\Models\\User --table=users
 # 2. Edit the generated YAML file to customize
 # resources/arc/user-dto.yaml
 
-# 3. Generate the DTO
+# 3. Validate the definition
+php artisan dto:definition-validate user-dto.yaml
+
+# 4. Generate the DTO
 php artisan dto:generate user-dto.yaml
 
-# 4. List all definitions to verify
+# 5. List all definitions to verify
 php artisan dto:definition-list
 ```
 
@@ -471,6 +583,9 @@ php artisan dto:generate user-dto.yaml --force
 ### CI/CD Integration
 
 ```bash
+# Fail the build early on an invalid definition
+php artisan dto:definition-validate --all
+
 # Generate all DTOs in deployment
 php artisan dto:generate --all --force
 
@@ -494,6 +609,7 @@ php artisan dto:generate --help
 php artisan dto:generate-ts --help
 php artisan dto:generate-openapi --help
 php artisan dto:definition-list --help
+php artisan dto:definition-validate --help
 php artisan dto:definition-init --help
 ```
 
@@ -504,7 +620,8 @@ php artisan dto:definition-init --help
 php artisan dto:definition-list  # Check available files
 
 # If generation fails
-php artisan dto:generate user.yaml --dry-run  # Test without creating files
+php artisan dto:definition-validate user.yaml  # Explain what is wrong in the YAML
+php artisan dto:generate user.yaml --dry-run   # Test without creating files
 
 # If output directory doesn't exist
 php artisan dto:generate user.yaml --output=app/DTOs  # Specify output
