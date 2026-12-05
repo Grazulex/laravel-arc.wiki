@@ -13,6 +13,7 @@ php artisan dto:generate-openapi   # Generate OpenAPI schemas from YAML definiti
 php artisan dto:definition-list      # List all YAML definitions
 php artisan dto:definition-validate  # Validate YAML definitions without generating anything
 php artisan dto:definition-init      # Initialize/create new YAML definition
+php artisan dto:definition-from-class # Create a YAML definition from an existing DTO class
 ```
 
 ## Command Reference
@@ -438,6 +439,143 @@ Table: users
 🎯 Edit the file and run: php artisan dto:generate user-dto.yaml
 ```
 
+### `dto:definition-from-class`
+
+Create a YAML definition from an existing, hand-written DTO class. The class is read with Reflection (it is never modified), which makes it easy to adopt Arc gradually on a project that already has DTOs.
+
+**Signature:**
+```bash
+php artisan dto:definition-from-class class [options]
+```
+
+**Arguments:**
+- `class` - Fully qualified name of the existing class (e.g. `App\Data\UserData`)
+
+**Options:**
+- `--name=` - DTO class name written in `header.dto` (defaults to the class short name)
+- `--path=` - Directory where the YAML file is written (overrides config)
+- `--force` - Overwrite an existing definition file
+- `--dry-run` - Output the YAML to the console instead of writing it
+
+The file is named like with `dto:definition-init`: the DTO name in lowercase, without `DTO` (`UserDTO` → `user.yaml`, `UserData` → `userdata.yaml`).
+
+**Examples:**
+```bash
+# Preview the definition of an existing class
+php artisan dto:definition-from-class "App\Data\UserData" --dry-run
+
+# Write it as UserDTO (database/dto_definitions/user.yaml)
+php artisan dto:definition-from-class "App\Data\UserData" --name=UserDTO
+
+# Then check it and generate the DTO
+php artisan dto:definition-validate user.yaml
+php artisan dto:generate user.yaml
+```
+
+**Example:**
+```php
+namespace App\Data;
+
+use App\Enums\Status;
+use App\Models\User;
+use Grazulex\LaravelArc\Support\Traits\Behavioral\HasTimestamps;
+
+final class UserData
+{
+    use HasTimestamps;
+
+    /**
+     * @param  list<string>  $tags
+     */
+    public function __construct(
+        public readonly int $id,
+        public readonly string $name,
+        public readonly ?string $nickname,
+        public readonly Status $status = Status::ACTIVE,
+        public readonly ?AddressData $address = null,
+        public readonly array $tags = [],
+    ) {}
+
+    public static function fromModel(User $user): self { /* ... */ }
+
+    public static function rules(): array
+    {
+        return ['name' => 'required|string|max:100'];
+    }
+}
+```
+
+```yaml
+# DTO definition generated from App\Data\UserData by dto:definition-from-class
+
+header:
+  dto: UserDTO
+  namespace: App\Data
+  model: App\Models\User
+  traits:
+    - HasTimestamps
+fields:
+  id:
+    type: integer
+  name:
+    type: string
+    rules: [string, 'max:100']
+  nickname:
+    type: string
+    required: false
+  status:
+    type: enum
+    class: App\Enums\Status
+    default: ACTIVE
+  address:
+    type: dto
+    dto: App\Data\AddressData
+    required: false
+  tags:
+    type: array
+    items: { type: string }
+    default: {  }
+```
+
+**What is read:**
+
+| Source in the class | YAML |
+|---------------------|------|
+| Public, non-static properties (constructor parameters first, in their order, then the other properties) | `fields` |
+| `string`, `int`, `float`, `bool`, `array` / `iterable` | `string`, `integer`, `float`, `boolean`, `array` |
+| A `DateTimeInterface` class (`Carbon`, `DateTimeImmutable`...) | `datetime` |
+| An enum | `type: enum` with `class` |
+| Any other class of the application | `type: dto` with `dto` (fully qualified) |
+| Nullable type (`?string`) | `required: false` |
+| Default value (scalar, array, enum case) | `default` |
+| `@var` / `@param` docblock of an array (`list<string>`, `array<int, AddressData>`, `AddressData[]`) | `items` |
+| Registered behavioral traits used by the class (`HasTimestamps`, `HasSoftDeletes`...) | `header.traits` (their fields are not repeated) |
+| First parameter type of a static `fromModel()` method | `header.model` |
+| String rules returned by a public static `rules()` method (`required`, `nullable` and `sometimes` are left out, Arc derives them) | `rules` |
+| Class namespace | `header.namespace` |
+
+Static, protected and private properties are ignored. Anything that cannot be expressed in YAML is listed in the console and in a `# Review before generating:` comment at the top of the file, for example:
+
+- union, intersection, `mixed` or missing types (mapped to `string`), `object` and built-in PHP classes (mapped to `json`), collections such as `Illuminate\Support\Collection` (mapped to `array`);
+- default values built with `new` or other objects;
+- rule objects and closures in `rules()`, and rules for keys that are not fields (`items.*`...).
+
+Field transformers and the `validation` section cannot be read from a class: add them to the definition by hand. Review the generated definition, run `dto:definition-validate`, then generate the DTO.
+
+**Programmatic usage:**
+```php
+use Grazulex\LaravelArc\Support\Definition\ClassDefinitionExtractor;
+
+$extractor = new ClassDefinitionExtractor();
+$result = $extractor->extract(\App\Data\UserData::class, 'UserDTO');
+
+$result['dto'];        // "UserDTO"
+$result['definition']; // ['header' => [...], 'fields' => [...]]
+$result['warnings'];   // what could not be expressed in YAML
+
+file_put_contents('user.yaml', $extractor->toYaml($result['definition'], \App\Data\UserData::class, $result['warnings']));
+```
+
 ## Real Command Examples
 
 ### Complete Workflow with Model
@@ -611,6 +749,7 @@ php artisan dto:generate-openapi --help
 php artisan dto:definition-list --help
 php artisan dto:definition-validate --help
 php artisan dto:definition-init --help
+php artisan dto:definition-from-class --help
 ```
 
 ### Common Issues and Solutions
