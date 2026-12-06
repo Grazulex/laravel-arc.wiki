@@ -548,7 +548,7 @@ fields:
 | Any other class of the application | `type: dto` with `dto` (fully qualified) |
 | Nullable type (`?string`) | `required: false` |
 | Default value (scalar, array, enum case) | `default` |
-| `@var` / `@param` docblock of an array (`list<string>`, `array<int, AddressData>`, `AddressData[]`) | `items` |
+| `@var` / `@param` docblock of an array or a collection (`list<string>`, `array<int, AddressData>`, `AddressData[]`, `Collection<int, AddressData>`) | `items` |
 | Registered behavioral traits used by the class (`HasTimestamps`, `HasSoftDeletes`...) | `header.traits` (their fields are not repeated) |
 | First parameter type of a static `fromModel()` method | `header.model` |
 | String rules returned by a public static `rules()` method (`required`, `nullable` and `sometimes` are left out, Arc derives them) | `rules` |
@@ -558,9 +558,58 @@ Static, protected and private properties are ignored. Anything that cannot be ex
 
 - union, intersection, `mixed` or missing types (mapped to `string`), `object` and built-in PHP classes (mapped to `json`), collections such as `Illuminate\Support\Collection` (mapped to `array`);
 - default values built with `new` or other objects;
-- rule objects and closures in `rules()`, and rules for keys that are not fields (`items.*`...).
+- rule objects and closures in `rules()`, rules for keys that are not fields (`items.*`...), and a `rules()` method that requires arguments (it is not called).
 
 Field transformers and the `validation` section cannot be read from a class: add them to the definition by hand. Review the generated definition, run `dto:definition-validate`, then generate the DTO.
+
+#### spatie/laravel-data classes
+
+Classes built with [spatie/laravel-data](https://github.com/spatie/laravel-data) (`extends Data`) can be used as a source too, which lets a project move its data objects to Arc one class at a time. The package does not need to be required by Arc: attributes and types are read by name. On top of the rules above:
+
+| spatie/laravel-data | YAML |
+|---------------------|------|
+| `string\|Optional` | `type: string`, `required: false` |
+| `Lazy\|SongData` | `type: dto` (with a warning: Arc DTOs have no lazy properties) |
+| `#[DataCollectionOf(SongData::class)]` on an `array` or a `DataCollection` | `type: array` with `items: { type: dto, dto: ... }` |
+| `DataCollection<int, SongData>` docblock | `items` |
+| Validation attributes: `#[Max(120)]`, `#[Min(1)]`, `#[Between(1, 5)]`, `#[Email]`, `#[In(['a', 'b'])]`, `#[Regex('/.../')]`, `#[Uuid]`, `#[Url]`, `#[StringType]`, `#[IntegerType]`... | `rules: ['max:120', 'min:1', 'between:1,5', email, 'in:a,b', ...]` |
+| `#[Rule('alpha_dash\|max:30')]` | `rules: [alpha_dash, 'max:30']` |
+| `#[Required]`, `#[Nullable]`, `#[Sometimes]` | left out, Arc derives them from the type |
+
+```php
+use Spatie\LaravelData\Attributes\DataCollectionOf;
+use Spatie\LaravelData\Attributes\Validation\Max;
+use Spatie\LaravelData\Data;
+use Spatie\LaravelData\Optional;
+
+class AlbumData extends Data
+{
+    public function __construct(
+        #[Max(120)]
+        public string $title,
+        public string|Optional $label,
+        #[DataCollectionOf(SongData::class)]
+        public array $songs,
+    ) {}
+}
+```
+
+```yaml
+fields:
+  title:
+    type: string
+    rules: ['max:120']
+  label:
+    type: string
+    required: false
+  songs:
+    type: array
+    items: { type: dto, dto: App\Data\SongData }
+```
+
+Reported as warnings and left out: name mapping (`#[MapName]`, `#[MapInputName]`, `#[MapOutputName]`), casts and transformers (`#[WithCast]`, `#[WithTransformer]`...), other spatie/laravel-data attributes, validation attributes that need objects or a database (`#[Exists]`, `#[Unique]`, `#[Enum]`, `#[Password]`...) and `rules(ValidationContext $context)` methods. Nested data classes become `type: dto` fields: run the command on them as well so that every DTO has a definition.
+
+The bridge goes one way: the generated DTOs are Arc DTOs (with Arc's own `fromArray()`, `toArray()`, validation and export helpers), not `Data` subclasses, so both can live side by side during a migration.
 
 **Programmatic usage:**
 ```php
